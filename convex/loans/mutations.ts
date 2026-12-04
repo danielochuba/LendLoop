@@ -1,4 +1,5 @@
 import { v } from "convex/values";
+import { enqueueNotification } from "../automation/enqueue";
 import { userMutation } from "../lib/functions";
 import { fail } from "../lib/errors";
 import { getActiveTool } from "../tools/rules";
@@ -32,13 +33,16 @@ export const request = userMutation({
     }
     await assertNoApprovedOverlap(ctx, toolId, range);
 
-    return ctx.db.insert("loans", {
+    const loanId = await ctx.db.insert("loans", {
       toolId,
       ownerId: tool.ownerId,
       borrowerId,
       ...range,
       status: "pending",
     });
+    // Tell the owner (via n8n), in the same transaction as the insert.
+    await enqueueNotification(ctx, loanId, "pending");
+    return loanId;
   },
 });
 
