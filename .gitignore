@@ -49,3 +49,10 @@ next-env.d.ts
 !.vscode/extensions.json
 .idea/
 Thumbs.db
+
+# local AI-assistant tooling (installed by the Convex/Next CLIs, not app code)
+.agents/
+.claude/
+skills-lock.json
+CLAUDE.md
+convex/_generated/ai/
