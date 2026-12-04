@@ -22,6 +22,7 @@ export const ROUTES = {
     LISTINGS: "/admin/listings",
     LOANS: "/admin/loans",
     USERS: "/admin/users",
+    AUTOMATION: "/admin/automation",
     AUDIT: "/admin/audit",
   },
 } as const;

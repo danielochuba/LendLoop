@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/molecules/empty-state";
 import { LoanCard } from "@/components/molecules/loan-card";
 import { LoanList, LoanListSkeleton } from "@/components/molecules/loan-list";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { useNow } from "@/hooks/use-now";
 import { useToday } from "@/hooks/use-today";
 import { IncomingLoanActions } from "./incoming-loan-actions";
 
@@ -13,6 +14,7 @@ import { IncomingLoanActions } from "./incoming-loan-actions";
 export function IncomingRequestsList() {
   const me = useCurrentUser();
   const today = useToday();
+  const now = useNow();
   const loans = useQuery(
     api.loans.queries.incoming,
     me && today ? { today } : "skip",
@@ -35,6 +37,8 @@ export function IncomingRequestsList() {
           <LoanCard
             {...loan}
             counterpartLabel="Requested by"
+            viewer="owner"
+            now={now}
             actions={
               <IncomingLoanActions
                 loanId={loan._id}

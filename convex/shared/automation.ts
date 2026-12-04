@@ -33,6 +33,12 @@ export const AUTOMATION_KINDS = [
 ] as const;
 export type AutomationKind = (typeof AUTOMATION_KINDS)[number];
 
+export const AUTOMATION_KIND_LABELS: Record<AutomationKind, string> = {
+  request_notification: "Notification",
+  overdue_reminder: "Overdue reminder",
+  workflow_error: "Workflow error",
+};
+
 /**
  * queued    → waiting to be delivered to n8n
  * delivered → n8n accepted it (2xx)
@@ -49,11 +55,24 @@ export const AUTOMATION_STATUSES = [
 ] as const;
 export type AutomationStatus = (typeof AUTOMATION_STATUSES)[number];
 
+export const AUTOMATION_STATUS_LABELS: Record<AutomationStatus, string> = {
+  queued: "Queued",
+  delivered: "Delivered",
+  sent: "Sent",
+  failed: "Failed",
+  skipped: "Skipped",
+};
+
 /** Outbox retry policy: exponential backoff, then give up visibly. */
 export const DELIVERY = {
   MAX_ATTEMPTS: 5,
   BASE_DELAY_MS: 30_000,
   TIMEOUT_MS: 10_000,
+} as const;
+
+export const AUTOMATION_LIMITS = {
+  /** Latest events shown in the admin health panel. */
+  HEALTH_RECENT: 100,
 } as const;
 
 /** Event name sent to n8n and who should hear about each status change. */

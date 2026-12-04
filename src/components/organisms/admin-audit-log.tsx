@@ -26,7 +26,7 @@ export function AdminAuditLog() {
     return (
       <EmptyState
         title="No admin actions yet"
-        description="Removals and Trusted Lender changes are recorded here."
+        description="Removals, Trusted Lender changes and notification retries are recorded here."
       />
     );
   }
