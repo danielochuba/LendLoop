@@ -26,7 +26,7 @@ const layerRules = LAYERS.map((layer, index) => ({
                 `@/components/${above}/**`,
                 `**/${above}/**`,
               ]),
-              ...(index < 2 ? ["@convex/**", "@/hooks/**"] : []),
+              ...(index < 2 ? ["@convex/_generated/**", "@/hooks/**"] : []),
               ...SERVER_ONLY,
             ],
             message: `${layer} may only import from lower layers; data access starts at organisms.`,
