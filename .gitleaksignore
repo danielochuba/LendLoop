@@ -1,0 +1,3 @@
+# Reviewed false positives only, one fingerprint per line.
+# Dummy Clerk key for the CI build (base64 of "placeholder.clerk.accounts.dev$"), not a secret.
+3fcff90238f2067f33c66df727602366098be1b9:.github/workflows/ci.yml:generic-api-key:49
