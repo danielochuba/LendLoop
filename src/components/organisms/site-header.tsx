@@ -8,6 +8,7 @@ import { Container } from "@/components/atoms/container";
 import { BrandLink } from "@/components/molecules/brand-link";
 import { ROUTES } from "@/config/routes";
 import { AppNav } from "./app-nav";
+import { UserBadge } from "./user-badge";
 
 export function SiteHeader({ showNav = false }: { showNav?: boolean }) {
   return (
@@ -35,6 +36,7 @@ export function SiteHeader({ showNav = false }: { showNav?: boolean }) {
             </Link>
           </Show>
           <Show when="signed-in">
+            <UserBadge />
             <UserButton />
           </Show>
         </div>

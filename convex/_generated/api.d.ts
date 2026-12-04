@@ -8,13 +8,33 @@
  * @module
  */
 
+import type * as lib_auth from "../lib/auth.js";
+import type * as lib_errors from "../lib/errors.js";
+import type * as lib_functions from "../lib/functions.js";
+import type * as lib_guards from "../lib/guards.js";
+import type * as lib_validators from "../lib/validators.js";
+import type * as shared_domain from "../shared/domain.js";
+import type * as shared_errors from "../shared/errors.js";
+import type * as users_mutations from "../users/mutations.js";
+import type * as users_queries from "../users/queries.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  "lib/auth": typeof lib_auth;
+  "lib/errors": typeof lib_errors;
+  "lib/functions": typeof lib_functions;
+  "lib/guards": typeof lib_guards;
+  "lib/validators": typeof lib_validators;
+  "shared/domain": typeof shared_domain;
+  "shared/errors": typeof shared_errors;
+  "users/mutations": typeof users_mutations;
+  "users/queries": typeof users_queries;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
