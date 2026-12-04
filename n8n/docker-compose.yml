@@ -1,0 +1,97 @@
+# LendLoop automation stack: n8n on Postgres, published to the internet
+# only through a webhook-only proxy and a Cloudflare quick tunnel.
+#
+#   Convex ──HTTPS──▶ cloudflared ──▶ caddy (/webhook/* only) ──▶ n8n
+#   n8n ──HTTPS──▶ <deployment>.convex.site (signed, no tunnel needed)
+#
+# Usage (from this folder): cp .env.example .env, fill it in, then
+#   docker compose up -d
+#   docker compose logs tunnel   # prints the https://*.trycloudflare.com URL
+name: lendloop-n8n
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: n8n
+      POSTGRES_USER: n8n
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in n8n/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U n8n -d n8n"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.4.4
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # The editor is reachable from this machine only, never via the tunnel.
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in n8n/.env}
+      N8N_EDITOR_BASE_URL: http://localhost:5678/
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://localhost:5678/}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-Europe/London}
+      TZ: ${GENERIC_TIMEZONE:-Europe/London}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      # Code nodes run in the separate `runners` container (isolated from
+      # n8n itself). They read the LENDLOOP_* values below via $env and use
+      # node:crypto for HMAC; console output is the mock notification channel.
+      N8N_RUNNERS_MODE: external
+      N8N_RUNNERS_BROKER_LISTEN_ADDRESS: 0.0.0.0
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN:?Set N8N_RUNNERS_AUTH_TOKEN in n8n/.env}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      CODE_ENABLE_STDOUT: "true"
+      # LendLoop contract. Secrets live here (from the git-ignored .env),
+      # never in workflow JSON.
+      LENDLOOP_CONVEX_SITE_URL: ${LENDLOOP_CONVEX_SITE_URL:?Set LENDLOOP_CONVEX_SITE_URL in n8n/.env}
+      LENDLOOP_N8N_WEBHOOK_SECRET: ${LENDLOOP_N8N_WEBHOOK_SECRET:?Set LENDLOOP_N8N_WEBHOOK_SECRET in n8n/.env}
+      LENDLOOP_INBOUND_SECRET: ${LENDLOOP_INBOUND_SECRET:?Set LENDLOOP_INBOUND_SECRET in n8n/.env}
+      LENDLOOP_DISCORD_WEBHOOK_URL: ${LENDLOOP_DISCORD_WEBHOOK_URL:-}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Read-only, for `n8n import:workflow --separate --input=/workflows`.
+      - ./workflows:/workflows:ro
+
+  runners:
+    # Executes Code nodes. Its launcher allows only node:crypto as a
+    # built-in module (see /etc/n8n-task-runners.json in the image).
+    image: n8nio/runners:3.4.4
+    restart: unless-stopped
+    depends_on: [n8n]
+    environment:
+      N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-Europe/London}
+
+  proxy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    depends_on: [n8n]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.0
+    restart: unless-stopped
+    depends_on: [proxy]
+    # Quick tunnel: a new random URL on every restart. For a stable URL use
+    # a named tunnel (see README) and replace this command.
+    command: tunnel --no-autoupdate --url http://proxy:8080
+
+volumes:
+  postgres_data:
+  n8n_data:

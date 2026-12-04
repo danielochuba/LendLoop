@@ -35,6 +35,7 @@ import type * as loans_queries from "../loans/queries.js";
 import type * as loans_rules from "../loans/rules.js";
 import type * as loans_transitions from "../loans/transitions.js";
 import type * as loans_views from "../loans/views.js";
+import type * as seed from "../seed.js";
 import type * as shared_audit from "../shared/audit.js";
 import type * as shared_automation from "../shared/automation.js";
 import type * as shared_dates from "../shared/dates.js";
@@ -84,6 +85,7 @@ declare const fullApi: ApiFromModules<{
   "loans/rules": typeof loans_rules;
   "loans/transitions": typeof loans_transitions;
   "loans/views": typeof loans_views;
+  seed: typeof seed;
   "shared/audit": typeof shared_audit;
   "shared/automation": typeof shared_automation;
   "shared/dates": typeof shared_dates;
