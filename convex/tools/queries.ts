@@ -2,18 +2,9 @@ import { v } from "convex/values";
 import { query } from "../_generated/server";
 import { userQuery } from "../lib/functions";
 import { vToolCategory, vToolCondition } from "../lib/validators";
-import { FALLBACK_DISPLAY_NAME } from "../shared/domain";
+import { assertToday } from "../loans/views";
 import { LIST_LIMIT, listActiveTools } from "./rules";
-
-const vToolCard = v.object({
-  _id: v.id("tools"),
-  name: v.string(),
-  category: vToolCategory,
-  condition: vToolCondition,
-  description: v.string(),
-  owner: v.object({ name: v.string(), isTrustedLender: v.boolean() }),
-  isMine: v.boolean(),
-});
+import { toToolCards, vToolCard } from "./views";
 
 /**
  * Public catalogue for the landing page. Data minimisation: name and
@@ -30,35 +21,17 @@ export const listPublic = query({
   },
 });
 
-/** Signed-in catalogue: adds the owner's display name and trust badge. */
+/**
+ * Signed-in catalogue: adds the owner's display name, trust badge and live
+ * availability. `today` comes from the client (queries can't read the clock).
+ */
 export const list = userQuery({
-  args: { category: v.optional(vToolCategory) },
+  args: { category: v.optional(vToolCategory), today: v.string() },
   returns: v.array(vToolCard),
-  handler: async (ctx, { category }) => {
+  handler: async (ctx, { category, today }) => {
+    assertToday(today);
     const tools = await listActiveTools(ctx, category);
-    const ownerIds = [...new Set(tools.map((tool) => tool.ownerId))];
-    const owners = new Map(
-      await Promise.all(
-        ownerIds.map(
-          async (id) => [id, await ctx.db.get("users", id)] as const,
-        ),
-      ),
-    );
-    return tools.map((tool) => {
-      const owner = owners.get(tool.ownerId);
-      return {
-        _id: tool._id,
-        name: tool.name,
-        category: tool.category,
-        condition: tool.condition,
-        description: tool.description,
-        owner: {
-          name: owner?.name ?? FALLBACK_DISPLAY_NAME,
-          isTrustedLender: owner?.isTrustedLender ?? false,
-        },
-        isMine: tool.ownerId === ctx.viewer.user._id,
-      };
-    });
+    return toToolCards(ctx, tools, ctx.viewer.user._id, today);
   },
 });
 

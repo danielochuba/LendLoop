@@ -1,5 +1,9 @@
 import { api } from "../_generated/api";
+import { toIsoDate } from "../shared/dates";
 import { IDENTITIES, setupTest } from "../test.setup";
+
+/** The UTC calendar date the tests run on. */
+export const TODAY = toIsoDate(Date.now());
 
 export const DRILL = {
   name: "Cordless drill",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { EmptyState } from "@/components/molecules/empty-state";
 import { PageHeader } from "@/components/molecules/page-header";
+import { MyRequestsList } from "@/components/organisms/my-requests-list";
 
 export const metadata: Metadata = { title: "My requests" };
 
@@ -9,12 +9,9 @@ export default function MyRequestsPage() {
     <>
       <PageHeader
         title="My requests"
-        description="Tools you have asked to borrow."
+        description="Tools you have asked to borrow, and where each request stands."
       />
-      <EmptyState
-        title="No requests yet"
-        description="Borrowing arrives in a later phase."
-      />
+      <MyRequestsList />
     </>
   );
 }

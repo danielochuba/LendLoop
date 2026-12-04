@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { api } from "../_generated/api";
-import { DRILL, withAliceTool } from "./tools.fixtures";
+import { DRILL, TODAY, withAliceTool } from "./tools.fixtures";
 
 describe("tools: queries and data minimisation", () => {
   it("the public list exposes only id, name and category", async () => {
@@ -11,13 +11,17 @@ describe("tools: queries and data minimisation", () => {
 
   it("the signed-in list adds owner name and trust, never email", async () => {
     const { alice, bob } = await withAliceTool();
-    const [seenByBob] = await bob.query(api.tools.queries.list, {});
+    const [seenByBob] = await bob.query(api.tools.queries.list, {
+      today: TODAY,
+    });
     expect(seenByBob).toMatchObject({
       isMine: false,
       owner: { name: "Alice" },
     });
     expect(JSON.stringify(seenByBob)).not.toContain("alice@example.com");
-    const [seenByAlice] = await alice.query(api.tools.queries.list, {});
+    const [seenByAlice] = await alice.query(api.tools.queries.list, {
+      today: TODAY,
+    });
     expect(seenByAlice.isMine).toBe(true);
   });
 
@@ -30,6 +34,7 @@ describe("tools: queries and data minimisation", () => {
     });
     const camping = await alice.query(api.tools.queries.list, {
       category: "camping",
+      today: TODAY,
     });
     expect(camping.map((tool) => tool.name)).toEqual(["Tent"]);
     const bobs = await bob.query(api.tools.queries.mine, {});
