@@ -86,6 +86,11 @@ export default defineConfig([
       ],
     },
   },
+  {
+    // Demo data, not logic: one readable file beats splitting the fixtures.
+    files: ["convex/seed.ts"],
+    rules: { "max-lines": "off" },
+  },
   { files: ["convex/**/*.ts"], rules: { "no-restricted-imports": "off" } },
   ...layerRules,
   routeRule,
