@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { EmptyState } from "@/components/molecules/empty-state";
+import { Suspense } from "react";
+import { Button } from "@/components/atoms/button";
 import { PageHeader } from "@/components/molecules/page-header";
+import { ToolGridSkeleton } from "@/components/molecules/tool-grid";
+import { ToolBrowser } from "@/components/organisms/tool-browser";
+import { ToolFormDialog } from "@/components/organisms/tool-form-dialog";
 
 export const metadata: Metadata = { title: "Tools" };
 
@@ -9,12 +13,15 @@ export default function ToolsPage() {
     <>
       <PageHeader
         title="Tools"
-        description="Everything your neighbours are happy to lend, with live availability."
+        description="Everything your neighbours are happy to lend."
+        actions={
+          <ToolFormDialog trigger={<Button size="lg">List a tool</Button>} />
+        }
       />
-      <EmptyState
-        title="No tools yet"
-        description="Listings arrive in the next phase."
-      />
+      {/* The category filter reads the URL, so it streams in after the shell. */}
+      <Suspense fallback={<ToolGridSkeleton />}>
+        <ToolBrowser />
+      </Suspense>
     </>
   );
 }
