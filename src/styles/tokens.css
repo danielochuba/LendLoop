@@ -1,0 +1,30 @@
+/*
+ * LendLoop brand tokens: the single source of truth for raw colour values.
+ * The palette is inherited from the parent company (Fluence).
+ * Components never use these directly; globals.css maps them to
+ * semantic tokens (primary, background, accent, ...).
+ */
+:root {
+  /* Brand palette */
+  --ll-navy: #171738;
+  --ll-indigo: #3423a6;
+  --ll-lavender: #b5c5ff;
+  --ll-cream: #e3e4db;
+  --ll-paper: #f9fbff;
+  --ll-slate: #252d4d;
+  --ll-white: #ffffff;
+
+  /* Derived neutrals */
+  --ll-line: #dfe3f0;
+  --ll-muted-ink: #565876;
+  --ll-mist: #eef1fb;
+
+  /* Loan status colours (AA contrast on paper) */
+  --ll-status-available: #1f7a5c;
+  --ll-status-pending: #8a5300;
+  --ll-status-danger: #b42318;
+  --ll-status-neutral: #252d4d;
+
+  /* Shape: Fluence uses near-square corners */
+  --ll-radius: 2px;
+}
