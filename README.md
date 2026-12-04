@@ -463,11 +463,23 @@ Contributions, issues, and feature requests are welcome!
 
 Feel free to check the [issues page](../../issues/).
 
-Conventions:
+**Branching (Gitflow):**
 
-- One branch and one PR per change into `dev`.
-- [Conventional Commits](https://www.conventionalcommits.org).
-- `pnpm check` must pass.
+| Branch                                 | Purpose                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| `main`                                 | Production. It only receives release merges from `dev`, each tagged (e.g. `v1.0.0`). |
+| `dev`                                  | Development and integration. The default branch; every feature lands here first.     |
+| `feat/*`, `fix/*`, `docs/*`, `ci/*`, … | One short-lived branch per change, cut from `dev` and merged back by pull request.   |
+
+```
+feat/borrow-requests ──PR──▶ dev ──release PR──▶ main (tag v1.0.0)
+```
+
+**Conventions:**
+
+- One branch and one PR per change into `dev`, merged with a merge commit so the history shows each change.
+- [Conventional Commits](https://www.conventionalcommits.org) for commit messages and PR titles.
+- CI (lint, typecheck, tests, format, build, secret scan) must pass before merging.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
