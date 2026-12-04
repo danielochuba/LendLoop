@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { automationEvents } from "./automation/table";
 import {
   vAuditAction,
   vLoanStatus,
@@ -68,4 +69,6 @@ export default defineSchema({
     userId: v.optional(v.id("users")),
     reason: v.optional(v.string()),
   }),
+
+  automationEvents,
 });

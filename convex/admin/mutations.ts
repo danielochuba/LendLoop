@@ -1,4 +1,5 @@
 import { v } from "convex/values";
+import { enqueueNotification } from "../automation/enqueue";
 import { adminMutation } from "../lib/functions";
 import { fail } from "../lib/errors";
 import { loansForTool } from "../loans/rules";
@@ -24,6 +25,7 @@ export const removeTool = adminMutation({
         status: "declined",
         decidedAt: now,
       });
+      await enqueueNotification(ctx, loan._id, "declined");
     }
     await ctx.db.patch("tools", toolId, { deletedAt: now });
     await recordAudit(ctx, {

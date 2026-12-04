@@ -1,5 +1,6 @@
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
+import { enqueueNotification } from "../automation/enqueue";
 import type { Viewer } from "../lib/auth";
 import { fail } from "../lib/errors";
 import { LOAN_STATUS_LABELS, type LoanStatus } from "../shared/loans";
@@ -69,5 +70,6 @@ export async function transition(
   if (action === "markReturned") patch.returnedAt = now;
 
   await ctx.db.patch("loans", loan._id, patch);
+  await enqueueNotification(ctx, loan._id, rule.to);
   return { ...loan, ...patch };
 }

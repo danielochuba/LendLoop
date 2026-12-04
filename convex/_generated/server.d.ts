@@ -30,6 +30,9 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly LENDLOOP_INBOUND_SECRET: string | undefined;
+  readonly N8N_NOTIFY_WEBHOOK_URL: string | undefined;
+  readonly N8N_WEBHOOK_SECRET: string | undefined;
 };
 
 /**
