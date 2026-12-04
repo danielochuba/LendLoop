@@ -1,0 +1,180 @@
+{
+  "id": "lendloopErrors01",
+  "name": "LendLoop · Error handler",
+  "description": null,
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6c1e1d00-0000-4000-8000-000000000001",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Runs when a LendLoop workflow fails (it is their \"Error workflow\").\n// Logs the failure and passes a short summary on; nothing is swallowed.\nconst { execution = {}, workflow = {} } = $json;\nconst summary = {\n  workflow: workflow.name ?? 'Unknown workflow',\n  node: execution.lastNodeExecuted ?? execution.error?.node?.name ?? null,\n  message: String(execution.error?.message ?? 'Unknown error').slice(0, 300),\n  executionId: execution.id ? String(execution.id) : null,\n  link: execution.url ?? null,\n};\nconsole.log(\n  `[workflow error] ${summary.workflow} › ${summary.node ?? '?'}: ${summary.message} (${summary.link ?? 'no link'})`,\n);\nconst where = summary.node ? ` at \"${summary.node}\"` : '';\nreturn [{\n  json: {\n    ...summary,\n    discordText: `🚨 n8n workflow **${summary.workflow}** failed${where}: ${summary.message}`,\n  },\n}];"
+      },
+      "id": "6c1e1d00-0000-4000-8000-000000000002",
+      "name": "Summarise & log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0d1c0d1-0000-4000-8000-000000000003",
+              "leftValue": "={{ $env.LENDLOOP_DISCORD_WEBHOOK_URL }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "6c1e1d00-0000-4000-8000-000000000004",
+      "name": "Discord configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [440, 160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LENDLOOP_DISCORD_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $json.discordText, allowed_mentions: { parse: [] } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "6c1e1d00-0000-4000-8000-000000000005",
+      "name": "Alert on Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 80],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\n// n8n -> Convex: HMAC-SHA256 over `${timestamp}.${body}` (LENDLOOP_INBOUND_SECRET).\nfunction signForConvex(payload) {\n  const secret = $env.LENDLOOP_INBOUND_SECRET;\n  if (!secret) throw new Error('LENDLOOP_INBOUND_SECRET is not set');\n  const body = JSON.stringify(payload);\n  const timestamp = String(Math.floor(Date.now() / 1000));\n  const signature =\n    'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex');\n  return { body, timestamp, signature };\n}\n// Convex records it once per execution id (idempotent), for the admin panel.\nconst { workflow, node, message, executionId, link } = $('Summarise & log').first().json;\nconst report = { workflow, message };\nif (node) report.node = node;\nif (executionId) report.executionId = executionId;\nif (link) report.link = link;\nreturn [{ json: signForConvex(report) }];"
+      },
+      "id": "6c1e1d00-0000-4000-8000-000000000006",
+      "name": "Sign error report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LENDLOOP_CONVEX_SITE_URL }}/n8n/workflow-error",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-LendLoop-Timestamp",
+              "value": "={{ $json.timestamp }}"
+            },
+            {
+              "name": "X-LendLoop-Signature",
+              "value": "={{ $json.signature }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "6c1e1d00-0000-4000-8000-000000000007",
+      "name": "Report error to Convex",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 420],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Summarise & log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise & log": {
+      "main": [
+        [
+          {
+            "node": "Discord configured?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sign error report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord configured?": {
+      "main": [
+        [
+          {
+            "node": "Alert on Discord",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Sign error report": {
+      "main": [
+        [
+          {
+            "node": "Report error to Convex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

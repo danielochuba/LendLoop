@@ -1,0 +1,11 @@
+# Public edge for the Cloudflare tunnel. Only production webhook paths
+# reach n8n; the editor, REST API and test webhooks stay private
+# (the editor is published on 127.0.0.1:5678 only).
+:8080 {
+	handle /webhook/* {
+		reverse_proxy n8n:5678
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

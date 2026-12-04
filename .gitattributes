@@ -1,0 +1,4 @@
+# Normalise line endings so Windows and CI produce identical diffs.
+* text=auto eol=lf
+*.ico binary
+*.png binary
