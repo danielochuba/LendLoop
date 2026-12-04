@@ -1,6 +1,10 @@
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
+import { clerkAppearance } from "@/config/clerk-appearance";
+import { DEFAULT_SIGNED_IN_ROUTE, ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
+import { ConvexClientProvider } from "./providers";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -22,7 +26,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <ClerkProvider
+          appearance={clerkAppearance}
+          signInUrl={ROUTES.AUTH.LOGIN}
+          signUpUrl={ROUTES.AUTH.REGISTER}
+          signInFallbackRedirectUrl={DEFAULT_SIGNED_IN_ROUTE}
+          signUpFallbackRedirectUrl={DEFAULT_SIGNED_IN_ROUTE}
+          afterSignOutUrl={ROUTES.HOME}
+        >
+          <ConvexClientProvider>{children}</ConvexClientProvider>
+        </ClerkProvider>
+      </body>
     </html>
   );
 }
