@@ -1,6 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { vToolCategory, vToolCondition } from "./lib/validators";
+import { vLoanStatus, vToolCategory, vToolCondition } from "./lib/validators";
 
 export default defineSchema({
   /**
@@ -29,4 +29,25 @@ export default defineSchema({
   })
     .index("by_deletedAt_and_category", ["deletedAt", "category"])
     .index("by_ownerId_and_deletedAt", ["ownerId", "deletedAt"]),
+
+  /**
+   * A borrow request and, once approved, the loan itself. `ownerId` is
+   * copied from the tool at request time so "incoming" is one index read.
+   * Dates are calendar days (YYYY-MM-DD), inclusive.
+   */
+  loans: defineTable({
+    toolId: v.id("tools"),
+    ownerId: v.id("users"),
+    borrowerId: v.id("users"),
+    startDate: v.string(),
+    endDate: v.string(),
+    message: v.optional(v.string()),
+    status: vLoanStatus,
+    decidedAt: v.optional(v.number()),
+    returnedAt: v.optional(v.number()),
+  })
+    .index("by_toolId_and_status", ["toolId", "status"])
+    .index("by_borrowerId", ["borrowerId"])
+    .index("by_ownerId", ["ownerId"])
+    .index("by_status_and_endDate", ["status", "endDate"]),
 });
