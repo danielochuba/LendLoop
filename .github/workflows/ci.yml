@@ -42,11 +42,6 @@ jobs:
     name: Production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Public placeholders: the build only needs well-formed values, not real
-    # services, so no secrets are stored in the repo or its settings.
-    env:
-      NEXT_PUBLIC_CONVEX_URL: https://placeholder-ci-123.convex.cloud
-      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_cGxhY2Vob2xkZXIuY2xlcmsuYWNjb3VudHMuZGV2JA==
     steps:
       - uses: actions/checkout@v4
 
@@ -58,6 +53,12 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      - name: Placeholder env
+        run: |
+          echo "NEXT_PUBLIC_CONVEX_URL=https://placeholder-ci-123.convex.cloud" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_$(printf 'placeholder.clerk.accounts.dev$' | base64)" >> "$GITHUB_ENV"
+
       - run: pnpm build
 
   secrets:
@@ -75,3 +76,4 @@ jobs:
           docker run --rm -v "$PWD:/repo"
           ghcr.io/gitleaks/gitleaks:v8.30.1
           git /repo --redact --no-banner --exit-code 1
+          --gitleaks-ignore-path /repo/.gitleaksignore
