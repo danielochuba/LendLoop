@@ -380,8 +380,16 @@ To run tests, run the following command:
 
 ```sh
 pnpm test         # 92 Vitest tests: Convex functions (convex-test) + unit tests
-pnpm check        # what CI runs: lint, typecheck, test, format check
+pnpm check        # lint, typecheck, test, format check
 ```
+
+GitHub Actions runs on every pull request and on every push to `dev` and `main` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+
+| Job                     | What it checks                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Check** (Node 22, 24) | `pnpm install --frozen-lockfile`, lint, typecheck, tests and format check, on the minimum and the current Node. |
+| **Production build**    | `pnpm build`, with public placeholder keys (no secrets are needed to build).                                    |
+| **Secret scan**         | [gitleaks](https://github.com/gitleaks/gitleaks) over the whole git history.                                    |
 
 The tests cover:
 
@@ -444,7 +452,7 @@ What I'd change for production:
   - Alerts when failed events appear, instead of waiting for an admin to open the panel.
   - A paginated health panel (it shows the latest 100 events today).
 - [ ] **CI and admin hardening**
-  - Secret scanning (gitleaks), Playwright end-to-end tests, and preview deployments for each PR.
+  - Playwright end-to-end tests and preview deployments for each PR.
   - In-app role management with audited changes, and MFA for admins.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
