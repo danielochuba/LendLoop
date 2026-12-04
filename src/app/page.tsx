@@ -1,9 +1,10 @@
 import { Container } from "@/components/atoms/container";
+import { PageHeader } from "@/components/molecules/page-header";
 import { AuthCta } from "@/components/organisms/auth-cta";
+import { PublicToolGrid } from "@/components/organisms/public-tool-grid";
 import { PublicLayout } from "@/components/templates/public-layout";
 import { SITE } from "@/config/site";
 
-// The public tool catalogue is added in the tool-listings phase.
 export default function HomePage() {
   return (
     <PublicLayout>
@@ -16,6 +17,15 @@ export default function HomePage() {
           <div>
             <AuthCta />
           </div>
+        </Container>
+      </section>
+      <section className="py-16">
+        <Container>
+          <PageHeader
+            title="Available in your neighbourhood"
+            description="Sign in to see who's lending, check availability and ask to borrow."
+          />
+          <PublicToolGrid />
         </Container>
       </section>
     </PublicLayout>

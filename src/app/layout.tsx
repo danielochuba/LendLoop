@@ -1,6 +1,7 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
+import { Toaster } from "@/components/atoms/sonner";
 import { clerkAppearance } from "@/config/clerk-appearance";
 import { DEFAULT_SIGNED_IN_ROUTE, ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           afterSignOutUrl={ROUTES.HOME}
         >
           <ConvexClientProvider>{children}</ConvexClientProvider>
+          <Toaster position="bottom-right" />
         </ClerkProvider>
       </body>
     </html>

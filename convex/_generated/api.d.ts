@@ -15,6 +15,10 @@ import type * as lib_guards from "../lib/guards.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as shared_domain from "../shared/domain.js";
 import type * as shared_errors from "../shared/errors.js";
+import type * as shared_tools from "../shared/tools.js";
+import type * as tools_mutations from "../tools/mutations.js";
+import type * as tools_queries from "../tools/queries.js";
+import type * as tools_rules from "../tools/rules.js";
 import type * as users_mutations from "../users/mutations.js";
 import type * as users_queries from "../users/queries.js";
 
@@ -32,6 +36,10 @@ declare const fullApi: ApiFromModules<{
   "lib/validators": typeof lib_validators;
   "shared/domain": typeof shared_domain;
   "shared/errors": typeof shared_errors;
+  "shared/tools": typeof shared_tools;
+  "tools/mutations": typeof tools_mutations;
+  "tools/queries": typeof tools_queries;
+  "tools/rules": typeof tools_rules;
   "users/mutations": typeof users_mutations;
   "users/queries": typeof users_queries;
 }>;
