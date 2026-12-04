@@ -25,12 +25,18 @@ export function useRunMutation<M extends FunctionReference<"mutation">>(
   const run = useCallback(
     async (
       args: FunctionArgs<M>,
-      successMessage?: string,
+      successMessage?: string | ((result: FunctionReturnType<M>) => string),
     ): Promise<Outcome<FunctionReturnType<M>>> => {
       setPending(true);
       try {
         const result = await mutate(...([args] as OptionalRestArgs<M>));
-        if (successMessage) toast.success(successMessage);
+        if (successMessage) {
+          toast.success(
+            typeof successMessage === "function"
+              ? successMessage(result)
+              : successMessage,
+          );
+        }
         return { ok: true, result };
       } catch (error) {
         toast.error(toUserMessage(error));
