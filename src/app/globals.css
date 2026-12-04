@@ -1,3 +1,6 @@
+/* Layer order: Clerk's styles sit below our utilities so tokens can theme them. */
+@layer theme, base, clerk, components, utilities;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";

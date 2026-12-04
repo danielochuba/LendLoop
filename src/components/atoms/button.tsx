@@ -17,6 +17,9 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // For navy (inverse) surfaces, mirroring the parent brand's header buttons.
+        "inverse-outline":
+          "border-inverse-foreground bg-transparent text-inverse-foreground hover:bg-inverse-foreground/10",
       },
       size: {
         default:

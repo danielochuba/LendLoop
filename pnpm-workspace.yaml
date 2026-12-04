@@ -1,3 +1,7 @@
+# pnpm only runs dependency install scripts that are explicitly allowed here.
 allowBuilds:
+  # Convex bundles backend functions with esbuild; its install script
+  # verifies the platform-specific native binary.
+  esbuild: true
   sharp: false
   unrs-resolver: false
