@@ -8,6 +8,12 @@
  * @module
  */
 
+import type * as admin_audit from "../admin/audit.js";
+import type * as admin_auditLog from "../admin/auditLog.js";
+import type * as admin_loans from "../admin/loans.js";
+import type * as admin_lookup from "../admin/lookup.js";
+import type * as admin_mutations from "../admin/mutations.js";
+import type * as admin_queries from "../admin/queries.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_functions from "../lib/functions.js";
@@ -18,6 +24,7 @@ import type * as loans_queries from "../loans/queries.js";
 import type * as loans_rules from "../loans/rules.js";
 import type * as loans_transitions from "../loans/transitions.js";
 import type * as loans_views from "../loans/views.js";
+import type * as shared_audit from "../shared/audit.js";
 import type * as shared_dates from "../shared/dates.js";
 import type * as shared_domain from "../shared/domain.js";
 import type * as shared_errors from "../shared/errors.js";
@@ -38,6 +45,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "admin/audit": typeof admin_audit;
+  "admin/auditLog": typeof admin_auditLog;
+  "admin/loans": typeof admin_loans;
+  "admin/lookup": typeof admin_lookup;
+  "admin/mutations": typeof admin_mutations;
+  "admin/queries": typeof admin_queries;
   "lib/auth": typeof lib_auth;
   "lib/errors": typeof lib_errors;
   "lib/functions": typeof lib_functions;
@@ -48,6 +61,7 @@ declare const fullApi: ApiFromModules<{
   "loans/rules": typeof loans_rules;
   "loans/transitions": typeof loans_transitions;
   "loans/views": typeof loans_views;
+  "shared/audit": typeof shared_audit;
   "shared/dates": typeof shared_dates;
   "shared/domain": typeof shared_domain;
   "shared/errors": typeof shared_errors;

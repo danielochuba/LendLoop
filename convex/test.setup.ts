@@ -15,6 +15,23 @@ export function setupTest() {
   return convexTest(schema, modules);
 }
 
+/** The profile id for a test identity (after it has been registered). */
+export async function userIdOf(
+  t: ReturnType<typeof setupTest>,
+  who: keyof typeof IDENTITIES,
+) {
+  const user = await t.run((ctx) =>
+    ctx.db
+      .query("users")
+      .withIndex("by_tokenIdentifier", (q) =>
+        q.eq("tokenIdentifier", IDENTITIES[who].tokenIdentifier),
+      )
+      .unique(),
+  );
+  if (!user) throw new Error(`${who} is not registered`);
+  return user._id;
+}
+
 /** Identities shaped like Clerk session tokens (`role` is a custom claim). */
 export const IDENTITIES = {
   alice: {

@@ -19,6 +19,10 @@ export const ROUTES = {
   },
   ADMIN: {
     ROOT: "/admin",
+    LISTINGS: "/admin/listings",
+    LOANS: "/admin/loans",
+    USERS: "/admin/users",
+    AUDIT: "/admin/audit",
   },
 } as const;
 

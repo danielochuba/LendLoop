@@ -1,6 +1,11 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { vLoanStatus, vToolCategory, vToolCondition } from "./lib/validators";
+import {
+  vAuditAction,
+  vLoanStatus,
+  vToolCategory,
+  vToolCondition,
+} from "./lib/validators";
 
 export default defineSchema({
   /**
@@ -50,4 +55,17 @@ export default defineSchema({
     .index("by_borrowerId", ["borrowerId"])
     .index("by_ownerId", ["ownerId"])
     .index("by_status_and_endDate", ["status", "endDate"]),
+
+  /**
+   * Append-only record of admin actions. Rows are only ever inserted;
+   * recent entries are read newest-first by creation time.
+   */
+  auditLog: defineTable({
+    actorId: v.id("users"),
+    action: vAuditAction,
+    toolId: v.optional(v.id("tools")),
+    /** The affected user: the listing's owner, or the user whose trust changed. */
+    userId: v.optional(v.id("users")),
+    reason: v.optional(v.string()),
+  }),
 });

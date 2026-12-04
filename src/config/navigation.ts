@@ -14,3 +14,11 @@ export const APP_NAV: readonly NavItem[] = [
   { label: "Incoming", href: ROUTES.DASHBOARD.INCOMING },
   { label: "Admin", href: ROUTES.ADMIN.ROOT, adminOnly: true },
 ];
+
+/** Tabs inside the admin area. */
+export const ADMIN_NAV: readonly NavItem[] = [
+  { label: "Listings", href: ROUTES.ADMIN.LISTINGS },
+  { label: "Loans", href: ROUTES.ADMIN.LOANS },
+  { label: "Users", href: ROUTES.ADMIN.USERS },
+  { label: "Audit log", href: ROUTES.ADMIN.AUDIT },
+];
