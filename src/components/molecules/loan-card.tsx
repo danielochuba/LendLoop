@@ -1,7 +1,9 @@
 import { CATEGORY_LABELS, type ToolCategory } from "@convex/shared/tools";
 import type { LoanStatus } from "@convex/shared/loans";
 import { Card, CardContent, CardFooter } from "@/components/atoms/card";
+import type { LoanActivityItem, LoanParty } from "@/lib/activity";
 import { formatDateRange } from "@/lib/dates";
+import { LoanActivity } from "./loan-activity";
 import { LoanStatusBadge } from "./loan-status-badge";
 import { TrustedBadge } from "./trusted-badge";
 
@@ -15,6 +17,10 @@ type LoanCardProps = {
   counterpart: { name: string; isTrustedLender: boolean };
   /** "Lent by" for the borrower's view, "Requested by" for the owner's. */
   counterpartLabel: string;
+  /** Whose dashboard this is; activity lines are phrased for them. */
+  viewer: LoanParty;
+  activity: LoanActivityItem[];
+  now: number | null;
   actions?: React.ReactNode;
 };
 
@@ -42,6 +48,11 @@ export function LoanCard(props: LoanCardProps) {
               {message}
             </blockquote>
           )}
+          <LoanActivity
+            items={props.activity}
+            viewer={props.viewer}
+            now={props.now}
+          />
         </div>
         <LoanStatusBadge status={status} isOverdue={isOverdue} />
       </CardContent>

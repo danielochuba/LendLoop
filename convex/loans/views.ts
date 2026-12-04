@@ -6,6 +6,7 @@ import { vLoanStatus, vToolCategory } from "../lib/validators";
 import { isIsoDate } from "../shared/dates";
 import { FALLBACK_DISPLAY_NAME } from "../shared/domain";
 import { isOverdue } from "../shared/loans";
+import { loanActivity, vLoanActivity } from "./activity";
 
 /**
  * What a participant sees about a loan. Data minimisation: the other party
@@ -20,6 +21,8 @@ export const vLoanView = v.object({
   isOverdue: v.boolean(),
   tool: v.object({ name: v.string(), category: vToolCategory }),
   counterpart: v.object({ name: v.string(), isTrustedLender: v.boolean() }),
+  /** Automation activity, newest first (bonus: "Owner notified 3 min ago"). */
+  activity: v.array(vLoanActivity),
 });
 
 /** Queries must not read the clock, so the client passes its local date. */
@@ -43,24 +46,27 @@ export async function toLoanViews(
       tools.set(loan.toolId, await ctx.db.get("tools", loan.toolId));
   }
 
-  return loans.map((loan) => {
-    const user = users.get(loan[counterpart]);
-    const tool = tools.get(loan.toolId);
-    return {
-      _id: loan._id,
-      status: loan.status,
-      startDate: loan.startDate,
-      endDate: loan.endDate,
-      message: loan.message,
-      isOverdue: isOverdue(loan, today),
-      tool: {
-        name: tool?.name ?? "Removed tool",
-        category: tool?.category ?? "other",
-      },
-      counterpart: {
-        name: user?.name ?? FALLBACK_DISPLAY_NAME,
-        isTrustedLender: user?.isTrustedLender ?? false,
-      },
-    };
-  });
+  return Promise.all(
+    loans.map(async (loan) => {
+      const user = users.get(loan[counterpart]);
+      const tool = tools.get(loan.toolId);
+      return {
+        _id: loan._id,
+        status: loan.status,
+        startDate: loan.startDate,
+        endDate: loan.endDate,
+        message: loan.message,
+        isOverdue: isOverdue(loan, today),
+        tool: {
+          name: tool?.name ?? "Removed tool",
+          category: tool?.category ?? "other",
+        },
+        counterpart: {
+          name: user?.name ?? FALLBACK_DISPLAY_NAME,
+          isTrustedLender: user?.isTrustedLender ?? false,
+        },
+        activity: await loanActivity(ctx, loan._id),
+      };
+    }),
+  );
 }

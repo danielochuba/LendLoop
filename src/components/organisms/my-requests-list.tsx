@@ -9,6 +9,7 @@ import { LoanCard } from "@/components/molecules/loan-card";
 import { LoanList, LoanListSkeleton } from "@/components/molecules/loan-list";
 import { ROUTES } from "@/config/routes";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { useNow } from "@/hooks/use-now";
 import { useToday } from "@/hooks/use-today";
 import { CancelRequestButton } from "./cancel-request-button";
 
@@ -16,6 +17,7 @@ import { CancelRequestButton } from "./cancel-request-button";
 export function MyRequestsList() {
   const me = useCurrentUser();
   const today = useToday();
+  const now = useNow();
   const loans = useQuery(
     api.loans.queries.myRequests,
     me && today ? { today } : "skip",
@@ -43,6 +45,8 @@ export function MyRequestsList() {
           <LoanCard
             {...loan}
             counterpartLabel="Lent by"
+            viewer="borrower"
+            now={now}
             actions={
               loan.status === "pending" && (
                 <CancelRequestButton

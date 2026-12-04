@@ -10,9 +10,11 @@
 
 import type * as admin_audit from "../admin/audit.js";
 import type * as admin_auditLog from "../admin/auditLog.js";
+import type * as admin_automation from "../admin/automation.js";
 import type * as admin_loans from "../admin/loans.js";
 import type * as admin_lookup from "../admin/lookup.js";
 import type * as admin_mutations from "../admin/mutations.js";
+import type * as admin_notifications from "../admin/notifications.js";
 import type * as admin_queries from "../admin/queries.js";
 import type * as automation_deliver from "../automation/deliver.js";
 import type * as automation_endpoints from "../automation/endpoints.js";
@@ -30,6 +32,7 @@ import type * as lib_guards from "../lib/guards.js";
 import type * as lib_hmac from "../lib/hmac.js";
 import type * as lib_signedRequest from "../lib/signedRequest.js";
 import type * as lib_validators from "../lib/validators.js";
+import type * as loans_activity from "../loans/activity.js";
 import type * as loans_mutations from "../loans/mutations.js";
 import type * as loans_queries from "../loans/queries.js";
 import type * as loans_rules from "../loans/rules.js";
@@ -60,9 +63,11 @@ import type {
 declare const fullApi: ApiFromModules<{
   "admin/audit": typeof admin_audit;
   "admin/auditLog": typeof admin_auditLog;
+  "admin/automation": typeof admin_automation;
   "admin/loans": typeof admin_loans;
   "admin/lookup": typeof admin_lookup;
   "admin/mutations": typeof admin_mutations;
+  "admin/notifications": typeof admin_notifications;
   "admin/queries": typeof admin_queries;
   "automation/deliver": typeof automation_deliver;
   "automation/endpoints": typeof automation_endpoints;
@@ -80,6 +85,7 @@ declare const fullApi: ApiFromModules<{
   "lib/hmac": typeof lib_hmac;
   "lib/signedRequest": typeof lib_signedRequest;
   "lib/validators": typeof lib_validators;
+  "loans/activity": typeof loans_activity;
   "loans/mutations": typeof loans_mutations;
   "loans/queries": typeof loans_queries;
   "loans/rules": typeof loans_rules;

@@ -18,8 +18,13 @@ export function createLookup(ctx: QueryCtx) {
     if (!tools.has(id)) tools.set(id, ctx.db.get("tools", id));
     return tools.get(id)!;
   };
+  const loans = new Map<Id<"loans">, Promise<Doc<"loans"> | null>>();
+  const loan = (id: Id<"loans">) => {
+    if (!loans.has(id)) loans.set(id, ctx.db.get("loans", id));
+    return loans.get(id)!;
+  };
   const userName = async (id: Id<"users">) =>
     (await user(id))?.name ?? FALLBACK_DISPLAY_NAME;
 
-  return { user, tool, userName };
+  return { user, tool, loan, userName };
 }

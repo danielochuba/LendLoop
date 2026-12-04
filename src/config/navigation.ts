@@ -20,5 +20,6 @@ export const ADMIN_NAV: readonly NavItem[] = [
   { label: "Listings", href: ROUTES.ADMIN.LISTINGS },
   { label: "Loans", href: ROUTES.ADMIN.LOANS },
   { label: "Users", href: ROUTES.ADMIN.USERS },
+  { label: "Automation", href: ROUTES.ADMIN.AUTOMATION },
   { label: "Audit log", href: ROUTES.ADMIN.AUDIT },
 ];
