@@ -6,10 +6,7 @@ import { assertToday } from "../loans/views";
 import { LIST_LIMIT, listActiveTools } from "./rules";
 import { toToolCards, vToolCard } from "./views";
 
-/**
- * Public catalogue for the landing page. Data minimisation: name and
- * category only, never owner details or descriptions.
- */
+/** Public: name and category only, never owner details. */
 export const listPublic = query({
   args: { category: v.optional(vToolCategory) },
   returns: v.array(
@@ -21,10 +18,6 @@ export const listPublic = query({
   },
 });
 
-/**
- * Signed-in catalogue: adds the owner's display name, trust badge and live
- * availability. `today` comes from the client (queries can't read the clock).
- */
 export const list = userQuery({
   args: { category: v.optional(vToolCategory), today: v.string() },
   returns: v.array(vToolCard),
@@ -35,7 +28,6 @@ export const list = userQuery({
   },
 });
 
-/** The caller's own active listings. */
 export const mine = userQuery({
   args: {},
   returns: v.array(

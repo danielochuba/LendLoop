@@ -1,8 +1,7 @@
 import { Container } from "@/components/atoms/container";
-import { BrandLink } from "@/components/molecules/brand-link";
+import { BrandLink } from "@/components/molecules/layout/brand-link";
 import { SITE } from "@/config/site";
 
-/** Navy split layout for sign-in and sign-up, echoing the public hero. */
 export function AuthLayout({ children }: React.PropsWithChildren) {
   return (
     <div className="flex flex-1 flex-col bg-inverse text-inverse-foreground">

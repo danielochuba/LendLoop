@@ -1,11 +1,6 @@
 import { SIGNATURE } from "../shared/automation";
 
-/**
- * HMAC-SHA256 request signing with Web Crypto (works in the Convex
- * runtime, no Node needed). The signed message is `${timestamp}.${body}`,
- * so a captured signature can't be replayed with another body or, once
- * outside the tolerance window, at a later time.
- */
+/** HMAC-SHA256 over `${timestamp}.${body}` with Web Crypto. */
 const encoder = new TextEncoder();
 
 function importKey(secret: string, usage: "sign" | "verify") {

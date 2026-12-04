@@ -16,11 +16,7 @@ export const badRequest = (error: string) => json(400, { error });
 type SignedBody =
   { ok: true; body: JsonObject } | { ok: false; response: Response };
 
-/**
- * Gate for every n8n → Convex endpoint. The HMAC is checked over the raw
- * bytes before the body is parsed or touched. Failures get a generic 401
- * (the reason is logged, not returned, so probes learn nothing).
- */
+/** Checks the HMAC over the raw bytes before parsing; failures get a generic 401. */
 export async function readSignedJson(request: Request): Promise<SignedBody> {
   const fail = (status: number, error: string): SignedBody => ({
     ok: false,

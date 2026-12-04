@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Button } from "@/components/atoms/button";
-import { PageHeader } from "@/components/molecules/page-header";
-import { ToolGridSkeleton } from "@/components/molecules/tool-grid";
-import { ToolBrowser } from "@/components/organisms/tool-browser";
-import { ToolFormDialog } from "@/components/organisms/tool-form-dialog";
+import { PageHeader } from "@/components/molecules/layout/page-header";
+import { ToolGridSkeleton } from "@/components/molecules/tools/tool-grid";
+import { ToolBrowser } from "@/components/organisms/tools/tool-browser";
+import { ToolFormDialog } from "@/components/organisms/tools/tool-form-dialog";
 
 export const metadata: Metadata = { title: "Tools" };
 

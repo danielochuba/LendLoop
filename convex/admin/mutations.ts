@@ -6,11 +6,7 @@ import { loansForTool } from "../loans/rules";
 import { getActiveTool } from "../tools/rules";
 import { cleanReason, recordAudit } from "./audit";
 
-/**
- * Remove any listing (moderation). Soft delete, like the owner's own
- * delete. Pending requests are declined so borrowers aren't left waiting;
- * approved loans stay, so the owner can still mark the tool returned.
- */
+/** Soft-deletes any listing and declines its pending requests; approved loans stay. */
 export const removeTool = adminMutation({
   args: { toolId: v.id("tools"), reason: v.string() },
   returns: v.object({ declinedRequests: v.number() }),
@@ -39,10 +35,7 @@ export const removeTool = adminMutation({
   },
 });
 
-/**
- * Grant or revoke the Trusted Lender badge. Setting the current value
- * again changes nothing and writes no audit row (idempotent).
- */
+/** Idempotent: setting the current value writes no audit row. */
 export const setTrustedLender = adminMutation({
   args: { userId: v.id("users"), trusted: v.boolean() },
   returns: v.null(),

@@ -12,11 +12,7 @@ import { LOAN_LIMITS } from "../shared/loans";
 
 type RequestInput = { startDate: string; endDate: string; message?: string };
 
-/**
- * Business rules for a new request. "Today" is the server's UTC date with
- * one day of slack, so a borrower in any timezone can request from their
- * own today without the server trusting a client-supplied clock.
- */
+/** "Today" is the server's UTC date minus a day, so any timezone can request from its own today. */
 export function cleanRequestInput(input: RequestInput, now: number) {
   const { startDate, endDate } = input;
   if (!isIsoDate(startDate) || !isIsoDate(endDate)) {

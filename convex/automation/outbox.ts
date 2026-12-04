@@ -4,11 +4,7 @@ import { internalMutation, internalQuery } from "../_generated/server";
 import { DELIVERY, LOAN_EVENTS } from "../shared/automation";
 import { FALLBACK_DISPLAY_NAME } from "../shared/domain";
 
-/**
- * The notification payload: only what n8n needs to write one message.
- * No user ids, no tool description, no message text; the recipient's
- * email is included because email is the notification channel.
- */
+/** Minimal payload: no ids, descriptions or messages; email because it's the channel. */
 export const vNotificationPayload = v.object({
   eventId: v.id("automationEvents"),
   event: v.string(),
@@ -22,7 +18,6 @@ export const vNotificationPayload = v.object({
   endDate: v.string(),
 });
 
-/** Builds the payload for a queued notification, or null if nothing to send. */
 export const deliveryJob = internalQuery({
   args: { eventId: v.id("automationEvents") },
   returns: v.union(vNotificationPayload, v.null()),
@@ -57,10 +52,7 @@ export const deliveryJob = internalQuery({
   },
 });
 
-/**
- * Records one delivery attempt. Failures retry with exponential backoff
- * (30s, 1m, 2m, 4m) and end as "failed", which the admin panel shows.
- */
+/** Failures back off (30s, 1m, 2m, 4m), then end as "failed". */
 export const recordAttempt = internalMutation({
   args: { eventId: v.id("automationEvents"), error: v.optional(v.string()) },
   returns: v.null(),

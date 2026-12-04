@@ -5,11 +5,7 @@ type Appearance = NonNullable<
   ComponentProps<typeof ClerkProvider>["appearance"]
 >;
 
-/**
- * Clerk's prebuilt UI themed with our semantic Tailwind tokens, so the
- * sign-in pages follow styles/tokens.css with no duplicated colour values.
- * `cssLayerName` puts Clerk's CSS in a layer our utilities can override.
- */
+/** Clerk UI themed with our tokens; `cssLayerName` lets our utilities override it. */
 export const clerkAppearance = {
   cssLayerName: "clerk",
   elements: {

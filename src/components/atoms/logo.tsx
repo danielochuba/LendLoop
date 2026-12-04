@@ -1,7 +1,6 @@
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-/** Two linked rings (a loop) plus the wordmark. Inherits text colour. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>

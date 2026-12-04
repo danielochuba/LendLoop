@@ -13,7 +13,6 @@ export type LoanActivityItem = {
 
 export type ActivityTone = "pending" | "done" | "problem";
 
-/** What each status-change message was about. */
 const SUBJECT: Record<LoanStatus, string> = {
   pending: "the request",
   approved: "the approval",
@@ -24,10 +23,7 @@ const SUBJECT: Record<LoanStatus, string> = {
 
 const capitalise = (text: string) => text[0].toUpperCase() + text.slice(1);
 
-/**
- * One activity line from the viewer's side, e.g. "Owner notified of the
- * request · 3 minutes ago" or "Reminder sent to you · yesterday".
- */
+/** One activity line worded for the viewer, e.g. "Owner notified of the request · 3 minutes ago". */
 export function describeActivity(
   item: LoanActivityItem,
   viewer: LoanParty,

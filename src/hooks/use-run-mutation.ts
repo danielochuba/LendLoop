@@ -11,11 +11,7 @@ import { toUserMessage } from "@/lib/errors";
 
 type Outcome<T> = { ok: true; result: T } | { ok: false };
 
-/**
- * Runs a Convex mutation with consistent UX: a pending flag, a success
- * toast, and a friendly error toast. The server stays the source of truth
- * for permissions; this only reports what it decided.
- */
+/** Runs a mutation with a pending flag and success / friendly error toasts. */
 export function useRunMutation<M extends FunctionReference<"mutation">>(
   mutation: M,
 ) {

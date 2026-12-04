@@ -3,12 +3,7 @@ import { internalMutation } from "../_generated/server";
 import { IDEMPOTENCY_KEYS } from "../shared/automation";
 import { findEventByKey } from "./enqueue";
 
-/**
- * Write-backs from n8n. Each is idempotent: replaying the same request
- * (n8n retries, a re-run workflow) never creates a duplicate row and never
- * downgrades "sent". Convex mutations are serializable, so two concurrent
- * replays cannot both insert.
- */
+/** Idempotent: replays never duplicate a row or downgrade "sent". */
 const vReported = v.union(v.literal("sent"), v.literal("failed"));
 const vResult = v.union(
   v.literal("updated"),

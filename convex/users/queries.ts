@@ -3,11 +3,7 @@ import { query } from "../_generated/server";
 import { getViewer } from "../lib/auth";
 import { vRole } from "../lib/validators";
 
-/**
- * The caller's own profile, or null when signed out or not yet registered.
- * Public on purpose (the UI calls it before sign-in), and it only ever
- * returns the caller's own data, minus internal fields like tokenIdentifier.
- */
+/** Public on purpose; returns only the caller's own profile, or null. */
 export const me = query({
   args: {},
   returns: v.union(

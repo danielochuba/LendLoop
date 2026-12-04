@@ -7,14 +7,10 @@ export const vAvailability = v.object({
   status: v.union(v.literal("available"), v.literal("on_loan")),
   /** Approved, unreturned bookings: dates only, no borrower details. */
   booked: v.array(v.object({ startDate: v.string(), endDate: v.string() })),
-  /** The viewer already has a pending request for this tool. */
   requestedByMe: v.boolean(),
 });
 
-/**
- * A tool is "on loan" while an approved loan has started and not been
- * returned (overdue loans included). Future bookings leave it available.
- */
+/** On loan while an approved loan has started and isn't returned; future bookings don't count. */
 export async function availabilityFor(
   ctx: QueryCtx,
   toolId: Id<"tools">,

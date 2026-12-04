@@ -15,7 +15,6 @@ export const APP_NAV: readonly NavItem[] = [
   { label: "Admin", href: ROUTES.ADMIN.ROOT, adminOnly: true },
 ];
 
-/** Tabs inside the admin area. */
 export const ADMIN_NAV: readonly NavItem[] = [
   { label: "Listings", href: ROUTES.ADMIN.LISTINGS },
   { label: "Loans", href: ROUTES.ADMIN.LOANS },

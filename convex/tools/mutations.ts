@@ -6,7 +6,7 @@ import { loansForTool } from "../loans/rules";
 import { OPEN_LOAN_STATUSES } from "../shared/loans";
 import { cleanToolInput, getActiveTool, toolFields } from "./rules";
 
-/** List a tool. The owner is always the caller, never an argument. */
+/** The owner is always the caller, never an argument. */
 export const create = userMutation({
   args: toolFields,
   returns: v.id("tools"),
@@ -17,7 +17,6 @@ export const create = userMutation({
     }),
 });
 
-/** Edit one of your own listings. */
 export const update = userMutation({
   args: { toolId: v.id("tools"), ...toolFields },
   returns: v.null(),
@@ -29,11 +28,7 @@ export const update = userMutation({
   },
 });
 
-/**
- * Delete one of your own listings (soft delete keeps loan history).
- * Blocked while requests or loans are open, so no borrower is left hanging.
- * Admin removal of any listing is a separate, audited admin function.
- */
+/** Soft delete, blocked while requests or loans are open. */
 export const remove = userMutation({
   args: { toolId: v.id("tools") },
   returns: v.null(),

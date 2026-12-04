@@ -1,10 +1,4 @@
-/**
- * Loan domain: one record covers the whole lifecycle of a borrow request.
- *
- *   pending ──approve──▶ approved ──markReturned──▶ returned
- *      ├──decline──▶ declined
- *      └──cancel───▶ cancelled
- */
+/** One record per request: pending → approved → returned, or declined / cancelled. */
 export const LOAN_STATUSES = [
   "pending",
   "approved",
@@ -29,14 +23,11 @@ export const OPEN_LOAN_STATUSES: readonly LoanStatus[] = [
 ];
 
 export const LOAN_LIMITS = {
-  /** Longest loan, counting both the start and end day. */
   MAX_DAYS: 30,
-  /** How far ahead a loan may start. */
   MAX_DAYS_AHEAD: 90,
   MESSAGE_MAX: 280,
 } as const;
 
-/** An approved loan past its end date that has not been returned. */
 export function isOverdue(
   loan: { status: LoanStatus; endDate: string },
   today: string,

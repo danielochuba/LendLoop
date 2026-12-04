@@ -10,11 +10,7 @@ function subscribe(onChange: () => void) {
 /** Rounded to the minute, so the snapshot is stable between ticks. */
 const currentMinute = () => Math.floor(Date.now() / MINUTE_MS) * MINUTE_MS;
 
-/**
- * The current time to the minute, or null while prerendering (the clock
- * is only read in the browser). Drives "3 min ago" labels, which then
- * stay fresh without a reload.
- */
+/** The current minute, or null while prerendering (clock read only in the browser). */
 export function useNow(): number | null {
   return useSyncExternalStore(subscribe, currentMinute, () => null);
 }

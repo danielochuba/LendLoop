@@ -5,8 +5,7 @@ import { requireViewer, upsertViewer } from "./auth";
 import { requireAdmin } from "./functions";
 import { assertOwner, assertOwnerOrAdmin } from "./guards";
 
-// Exercises the RBAC building blocks directly inside a real (in-memory)
-// Convex transaction, using identities shaped like Clerk session tokens.
+// RBAC building blocks inside a real in-memory Convex transaction.
 
 describe("viewer resolution", () => {
   it("queries refuse signed-in callers who have no profile yet", async () => {

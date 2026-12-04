@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdminAuditLog } from "@/components/organisms/admin-audit-log";
+import { AdminAuditLog } from "@/components/organisms/admin/admin-audit-log";
 
 export const metadata: Metadata = { title: "Admin · Audit log" };
 

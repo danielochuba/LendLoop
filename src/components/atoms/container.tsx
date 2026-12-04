@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Centred, width-limited page column used by every layout. */
 export function Container({
   className,
   ...props

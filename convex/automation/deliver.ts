@@ -4,11 +4,7 @@ import { env, internalAction } from "../_generated/server";
 import { signedHeaders } from "../lib/hmac";
 import { DELIVERY } from "../shared/automation";
 
-/**
- * Delivers one queued notification to n8n as a signed POST. Every
- * outcome goes back through `recordAttempt`, which owns the retry policy,
- * so a failure is always either retried or visibly marked failed.
- */
+/** Signed POST to n8n; every outcome goes through recordAttempt, which owns retries. */
 export const notify = internalAction({
   args: { eventId: v.id("automationEvents") },
   returns: v.null(),

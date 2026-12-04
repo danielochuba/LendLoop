@@ -8,12 +8,7 @@ import { findEventByKey } from "./enqueue";
 /** Most reminders one run handles; the next daily run picks up the rest. */
 const BATCH = 100;
 
-/**
- * Approved loans that ended before `date` and have no reminder marked
- * "sent" for that date, so re-running the workflow the same day skips
- * borrowers already reminded. Borrower name and email only: the owner's
- * details are not needed to send a reminder.
- */
+/** Overdue approved loans not yet reminded on `date`; borrower name and email only. */
 export const list = internalQuery({
   args: { date: v.string() },
   returns: v.array(

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/atoms/button";
-import { PageHeader } from "@/components/molecules/page-header";
-import { MyListings } from "@/components/organisms/my-listings";
-import { ToolFormDialog } from "@/components/organisms/tool-form-dialog";
+import { PageHeader } from "@/components/molecules/layout/page-header";
+import { MyListings } from "@/components/organisms/tools/my-listings";
+import { ToolFormDialog } from "@/components/organisms/tools/tool-form-dialog";
 
 export const metadata: Metadata = { title: "My listings" };
 

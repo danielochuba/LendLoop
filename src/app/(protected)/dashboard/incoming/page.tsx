@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/molecules/page-header";
-import { IncomingRequestsList } from "@/components/organisms/incoming-requests-list";
+import { PageHeader } from "@/components/molecules/layout/page-header";
+import { IncomingRequestsList } from "@/components/organisms/loans/incoming-requests-list";
 
 export const metadata: Metadata = { title: "Incoming requests" };
 

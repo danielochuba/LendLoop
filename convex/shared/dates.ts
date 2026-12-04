@@ -1,7 +1,4 @@
-/**
- * Calendar dates as ISO strings ("2026-12-04"). Loans are day-based, so we
- * avoid timestamps and timezone maths; ISO dates also sort as strings.
- */
+/** ISO calendar dates ("2026-12-04"): no timezone maths, and they sort as strings. */
 const DAY_MS = 86_400_000;
 
 function parse(isoDate: string): number {

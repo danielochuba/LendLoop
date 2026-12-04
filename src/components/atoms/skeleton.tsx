@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Neutral loading placeholder; size it with className. */
 export function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

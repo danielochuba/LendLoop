@@ -1,7 +1,7 @@
 import { Container } from "@/components/atoms/container";
-import { PageHeader } from "@/components/molecules/page-header";
-import { AuthCta } from "@/components/organisms/auth-cta";
-import { PublicToolGrid } from "@/components/organisms/public-tool-grid";
+import { PageHeader } from "@/components/molecules/layout/page-header";
+import { AuthCta } from "@/components/organisms/auth/auth-cta";
+import { PublicToolGrid } from "@/components/organisms/tools/public-tool-grid";
 import { PublicLayout } from "@/components/templates/public-layout";
 import { SITE } from "@/config/site";
 

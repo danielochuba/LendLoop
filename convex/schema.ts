@@ -9,11 +9,7 @@ import {
 } from "./lib/validators";
 
 export default defineSchema({
-  /**
-   * One profile per Clerk identity, created from the verified token.
-   * Role is NOT stored here: Clerk's signed `role` claim is the single source.
-   * `email` is kept only for notifications and is never sent to other users.
-   */
+  /** Role isn't stored (it comes from the signed Clerk claim); email is for notifications only. */
   users: defineTable({
     tokenIdentifier: v.string(),
     name: v.string(),
@@ -21,10 +17,7 @@ export default defineSchema({
     isTrustedLender: v.boolean(),
   }).index("by_tokenIdentifier", ["tokenIdentifier"]),
 
-  /**
-   * A tool offered for lending. Deletion is soft (`deletedAt`) so loan
-   * history stays auditable; every list query reads only active tools.
-   */
+  /** Soft delete (`deletedAt`) keeps loan history auditable. */
   tools: defineTable({
     ownerId: v.id("users"),
     name: v.string(),
@@ -36,11 +29,7 @@ export default defineSchema({
     .index("by_deletedAt_and_category", ["deletedAt", "category"])
     .index("by_ownerId_and_deletedAt", ["ownerId", "deletedAt"]),
 
-  /**
-   * A borrow request and, once approved, the loan itself. `ownerId` is
-   * copied from the tool at request time so "incoming" is one index read.
-   * Dates are calendar days (YYYY-MM-DD), inclusive.
-   */
+  /** A request and, once approved, the loan; `ownerId` is copied for one-index reads. */
   loans: defineTable({
     toolId: v.id("tools"),
     ownerId: v.id("users"),
@@ -57,15 +46,11 @@ export default defineSchema({
     .index("by_ownerId", ["ownerId"])
     .index("by_status_and_endDate", ["status", "endDate"]),
 
-  /**
-   * Append-only record of admin actions. Rows are only ever inserted;
-   * recent entries are read newest-first by creation time.
-   */
+  /** Append-only. */
   auditLog: defineTable({
     actorId: v.id("users"),
     action: vAuditAction,
     toolId: v.optional(v.id("tools")),
-    /** The affected user: the listing's owner, or the user whose trust changed. */
     userId: v.optional(v.id("users")),
     reason: v.optional(v.string()),
   }),

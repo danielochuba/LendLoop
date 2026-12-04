@@ -3,14 +3,9 @@ import type { Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
 import { vAutomationStatus, vLoanStatus } from "../lib/validators";
 
-/** Activity lines shown on one loan card. */
 export const ACTIVITY_LIMIT = 5;
 
-/**
- * What participants see of a loan's automation: which message went out
- * and when. No error text, channel or attempt counts; those are for the
- * admin health panel. "skipped" (automation off) is noise, so it's left out.
- */
+/** Participants see kind, status and time only; skipped events are left out. */
 export const vLoanActivity = v.object({
   kind: v.union(
     v.literal("request_notification"),

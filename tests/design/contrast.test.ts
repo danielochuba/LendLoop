@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Guards the brand palette: every text/background pair the UI uses must meet
-// WCAG 2.2 AA (4.5:1 for normal text). Values are read from the real token file.
+// Every text/background pair the UI uses must meet WCAG 2.2 AA (4.5:1).
 const css = readFileSync("src/styles/tokens.css", "utf8");
 
 function token(name: string): string {
