@@ -4,7 +4,6 @@ import { vToolCategory } from "../lib/validators";
 import { LIST_LIMIT, listActiveTools } from "../tools/rules";
 import { createLookup } from "./lookup";
 
-/** Every active listing, for moderation. */
 export const listings = adminQuery({
   args: {},
   returns: v.array(
@@ -33,10 +32,7 @@ export const listings = adminQuery({
   },
 });
 
-/**
- * Members, for granting Trusted Lender. Admins see emails so they can tell
- * accounts apart; no other view ever exposes them.
- */
+/** Emails are shown to admins only, to tell accounts apart. */
 export const users = adminQuery({
   args: {},
   returns: v.array(

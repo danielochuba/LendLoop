@@ -12,7 +12,6 @@ export async function recordAudit(
   await ctx.db.insert("auditLog", entry);
 }
 
-/** Moderation needs a stated reason, shown in the audit log. */
 export function cleanReason(reason: string): string {
   const trimmed = reason.trim();
   if (!trimmed) fail("INVALID", "Give a reason for removing this listing.");

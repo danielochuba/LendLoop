@@ -3,7 +3,6 @@ import { userQuery } from "../lib/functions";
 import { LIST_LIMIT } from "../tools/rules";
 import { assertToday, toLoanViews, vLoanView } from "./views";
 
-/** Requests the caller made as a borrower, newest first. */
 export const myRequests = userQuery({
   args: { today: v.string() },
   returns: v.array(vLoanView),
@@ -20,7 +19,6 @@ export const myRequests = userQuery({
   },
 });
 
-/** Requests for the caller's tools, newest first. */
 export const incoming = userQuery({
   args: { today: v.string() },
   returns: v.array(vLoanView),

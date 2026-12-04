@@ -5,11 +5,7 @@ import { fail } from "../lib/errors";
 import { adminMutation } from "../lib/functions";
 import { recordAudit } from "./audit";
 
-/**
- * Re-queue a notification that failed or was skipped (n8n was down for
- * longer than the retry window, or automation was switched on later).
- * The same event row is reused, so its idempotency key still holds.
- */
+/** Re-queues a failed or skipped notification, reusing its row and idempotency key. */
 export const retry = adminMutation({
   args: { eventId: v.id("automationEvents") },
   returns: v.null(),

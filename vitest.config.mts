@@ -19,8 +19,7 @@ export default defineConfig({
         },
       },
       {
-        // Convex functions run against an in-memory backend (convex-test)
-        // inside the same edge runtime Convex uses in production.
+        // Convex tests run in the same edge runtime Convex uses in production.
         extends: true,
         test: {
           name: "convex",

@@ -11,10 +11,7 @@ if (!convexUrl) {
 
 const convex = new ConvexReactClient(convexUrl);
 
-/**
- * Sends the Clerk session token with every Convex request, so Convex
- * functions can identify the caller via ctx.auth.getUserIdentity().
- */
+/** Sends the Clerk session token with every Convex request. */
 export function ConvexClientProvider({ children }: React.PropsWithChildren) {
   return (
     <ConvexProviderWithClerk client={convex} useAuth={useAuth}>

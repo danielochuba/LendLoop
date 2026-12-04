@@ -17,11 +17,7 @@ export function isNotifyConfigured(): boolean {
   return Boolean(env.N8N_NOTIFY_WEBHOOK_URL && env.N8N_WEBHOOK_SECRET);
 }
 
-/**
- * Transactional outbox: called inside the mutation that changed the loan,
- * so the event commits (or rolls back) together with the change. Delivery
- * happens afterwards in a scheduled action that can retry.
- */
+/** Transactional outbox: commits with the loan change; a scheduled action delivers it. */
 export async function enqueueNotification(
   ctx: MutationCtx,
   loanId: Id<"loans">,

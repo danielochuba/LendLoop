@@ -1,8 +1,3 @@
-/**
- * Tool domain: the single source for categories, conditions, their labels
- * and input limits. Convex validators and the UI both derive from these.
- */
-
 export const TOOL_CATEGORIES = [
   "power_tools",
   "hand_tools",

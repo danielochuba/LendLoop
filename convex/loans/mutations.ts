@@ -10,7 +10,6 @@ import {
 } from "./rules";
 import { transition } from "./transitions";
 
-/** Ask to borrow someone else's tool for a date range. */
 export const request = userMutation({
   args: {
     toolId: v.id("tools"),

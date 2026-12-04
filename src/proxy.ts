@@ -7,10 +7,7 @@ import {
   ROUTES,
 } from "@/config/routes";
 
-/**
- * Route-level access control. This is a UX layer (redirects before render);
- * the real authorization is enforced again inside every Convex function.
- */
+/** UX-only redirects; the real authorization is in every Convex function. */
 const withSubPaths = (route: string) =>
   route === "/" ? route : `${route}(.*)`;
 

@@ -10,7 +10,6 @@ import {
 import { IDEMPOTENCY_KEYS } from "../shared/automation";
 import { findEventByKey } from "./enqueue";
 
-/** n8n → Convex: a failed execution, reported by the error workflow. */
 export const endpoint = httpAction(async (ctx, request) => {
   const signed = await readSignedJson(request);
   if (!signed.ok) return signed.response;
@@ -34,10 +33,7 @@ export const endpoint = httpAction(async (ctx, request) => {
   return json(200, { result });
 });
 
-/**
- * Recorded by n8n's error workflow so failures surface in the app, not
- * only inside n8n. Keyed by execution id: a retried report is a no-op.
- */
+/** Keyed by execution id, so a retried report is a no-op. */
 export const record = internalMutation({
   args: {
     workflow: v.string(),

@@ -1,8 +1,4 @@
-/**
- * Single source of truth for every navigable path in the app.
- * Links, redirects, Clerk URLs, navigation and the proxy all read from here;
- * ESLint rejects route string literals anywhere else.
- */
+/** The only place paths are written; ESLint rejects route literals elsewhere. */
 export const ROUTES = {
   HOME: "/",
   AUTH: {
@@ -27,7 +23,6 @@ export const ROUTES = {
   },
 } as const;
 
-/** Where users land after signing in or up. */
 export const DEFAULT_SIGNED_IN_ROUTE = ROUTES.TOOLS.ROOT;
 
 /** Reachable without signing in (each also covers its sub-paths). */

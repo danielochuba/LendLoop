@@ -1,12 +1,9 @@
 import { Suspense } from "react";
-import { PageHeader } from "@/components/molecules/page-header";
-import { TabLink } from "@/components/molecules/tab-link";
+import { PageHeader } from "@/components/molecules/layout/page-header";
+import { TabLink } from "@/components/molecules/layout/tab-link";
 import { ADMIN_NAV } from "@/config/navigation";
 
-/**
- * Admin area layout. Access is gated twice: the proxy redirects users
- * without the admin role, and every admin Convex function re-checks it.
- */
+/** Gated twice: the proxy redirects non-admins and every admin function re-checks. */
 export function AdminShell({ children }: React.PropsWithChildren) {
   return (
     <>

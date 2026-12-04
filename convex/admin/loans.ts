@@ -6,10 +6,7 @@ import { assertToday } from "../loans/views";
 import { LIST_LIMIT } from "../tools/rules";
 import { createLookup } from "./lookup";
 
-/**
- * Every loan and request across the board, optionally by status. Admins
- * can see all loans but cannot act on them (see loans/transitions.ts).
- */
+/** All loans, optionally by status; admins can view them but not act on them. */
 export const list = adminQuery({
   args: { today: v.string(), status: v.optional(vLoanStatus) },
   returns: v.array(

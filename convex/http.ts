@@ -7,10 +7,7 @@ import {
 import { endpoint as workflowError } from "./automation/workflowErrors";
 import { HTTP_PATHS } from "./shared/automation";
 
-/**
- * Public HTTP surface: only the signed n8n endpoints. Every route checks
- * an HMAC signature before reading its body (convex/lib/signedRequest.ts).
- */
+/** Only the HMAC-signed n8n endpoints are public. */
 const http = httpRouter();
 const { N8N } = HTTP_PATHS;
 

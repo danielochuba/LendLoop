@@ -1,10 +1,7 @@
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Styled native <select>: accessible and mobile-friendly by default,
- * and far smaller than a custom listbox for simple option lists.
- */
+/** Native <select>: accessible, mobile-friendly and far smaller than a listbox. */
 export function NativeSelect({
   className,
   children,

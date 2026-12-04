@@ -4,7 +4,6 @@ import type { MutationCtx, QueryCtx } from "../_generated/server";
 import { FALLBACK_DISPLAY_NAME, type Role } from "../shared/domain";
 import { fail } from "./errors";
 
-/** The authenticated caller: their profile plus the role from their token. */
 export type Viewer = { user: Doc<"users">; role: Role };
 
 /** Only an exact "admin" claim grants admin; anything else is a plain user. */
@@ -34,7 +33,6 @@ async function requireIdentity(ctx: QueryCtx): Promise<UserIdentity> {
   return identity;
 }
 
-/** For public queries: the caller if signed in and registered, else null. */
 export async function getViewer(ctx: QueryCtx): Promise<Viewer | null> {
   const identity = await ctx.auth.getUserIdentity();
   if (!identity) return null;
@@ -42,7 +40,6 @@ export async function getViewer(ctx: QueryCtx): Promise<Viewer | null> {
   return user ? { user, role: roleFromIdentity(identity) } : null;
 }
 
-/** For queries that need a caller. Queries are read-only, so no upsert. */
 export async function requireViewer(ctx: QueryCtx): Promise<Viewer> {
   const identity = await requireIdentity(ctx);
   const user = await findUser(ctx, identity.tokenIdentifier);
@@ -50,10 +47,7 @@ export async function requireViewer(ctx: QueryCtx): Promise<Viewer> {
   return { user, role: roleFromIdentity(identity) };
 }
 
-/**
- * For mutations: creates or refreshes the caller's profile from the verified
- * token. Identity is never taken from function arguments.
- */
+/** Upserts the caller's profile from the verified token; identity never comes from arguments. */
 export async function upsertViewer(ctx: MutationCtx): Promise<Viewer> {
   const identity = await requireIdentity(ctx);
   const role = roleFromIdentity(identity);

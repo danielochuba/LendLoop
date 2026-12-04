@@ -4,11 +4,7 @@ import { useCallback } from "react";
 
 const PARAM = "category";
 
-/**
- * The category filter lives in the URL (?category=garden), so filtered
- * views survive refreshes and can be shared. Unknown values are ignored.
- * Uses useSearchParams: render callers inside <Suspense>.
- */
+/** The filter lives in the URL (?category=…); render callers inside <Suspense>. */
 export function useCategoryFilter() {
   const params = useSearchParams();
   const router = useRouter();

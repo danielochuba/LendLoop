@@ -9,11 +9,7 @@ import {
 } from "../lib/signedRequest";
 import { isIsoDate } from "../shared/dates";
 
-/**
- * n8n → Convex endpoints (routed in convex/http.ts). Each one verifies
- * the HMAC first, validates the body by hand (it is untrusted JSON), then
- * calls one internal function. Responses carry no more than n8n needs.
- */
+/** n8n → Convex: verify the HMAC, validate the untrusted body, call one internal function. */
 const REPORTED = ["sent", "failed"] as const;
 
 function readDate(body: Record<string, unknown>) {

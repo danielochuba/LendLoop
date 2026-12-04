@@ -6,7 +6,6 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["minute", 60_000],
 ];
 
-/** "just now", "3 minutes ago", "yesterday", "5 days ago". */
 export function formatRelative(ms: number, now: number): string {
   const elapsed = now - ms;
   for (const [unit, size] of UNITS) {

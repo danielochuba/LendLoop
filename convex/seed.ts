@@ -5,16 +5,7 @@ import { enqueueNotification } from "./automation/enqueue";
 import { addDays, toIsoDate } from "./shared/dates";
 import type { ToolCategory, ToolCondition } from "./shared/tools";
 
-/**
- * Demo data for a fresh deployment: three neighbours (who can't sign in),
- * their tools, and loans in every interesting state, including one
- * overdue loan for the reminder workflow and one pending request that
- * goes through the notification outbox.
- *
- *   pnpm convex run seed:run
- *
- * Internal: callable only from the CLI or dashboard, never from clients.
- */
+/** Demo data (`pnpm seed`): neighbours, tools, an overdue loan and a pending request. */
 const PEOPLE = [
   { key: "priya", name: "Priya Shah", isTrustedLender: true },
   { key: "tom", name: "Tom Okafor", isTrustedLender: false },

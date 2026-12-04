@@ -1,5 +1,5 @@
-import { SiteFooter } from "@/components/molecules/site-footer";
-import { SiteHeader } from "@/components/organisms/site-header";
+import { SiteFooter } from "@/components/molecules/layout/site-footer";
+import { SiteHeader } from "@/components/organisms/layout/site-header";
 
 export function PublicLayout({ children }: React.PropsWithChildren) {
   return (

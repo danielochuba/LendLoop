@@ -8,10 +8,7 @@ import { FALLBACK_DISPLAY_NAME } from "../shared/domain";
 import { isOverdue } from "../shared/loans";
 import { loanActivity, vLoanActivity } from "./activity";
 
-/**
- * What a participant sees about a loan. Data minimisation: the other party
- * appears by display name and trust badge only, never email or ids.
- */
+/** The other party appears by display name and trust badge only, never email or ids. */
 export const vLoanView = v.object({
   _id: v.id("loans"),
   status: vLoanStatus,
@@ -21,7 +18,6 @@ export const vLoanView = v.object({
   isOverdue: v.boolean(),
   tool: v.object({ name: v.string(), category: vToolCategory }),
   counterpart: v.object({ name: v.string(), isTrustedLender: v.boolean() }),
-  /** Automation activity, newest first (bonus: "Owner notified 3 min ago"). */
   activity: v.array(vLoanActivity),
 });
 

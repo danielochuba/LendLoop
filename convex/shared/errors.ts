@@ -1,7 +1,4 @@
-/**
- * Machine-readable error codes carried in ConvexError data.
- * The UI maps these to friendly messages; never branch on message text.
- */
+/** Codes in ConvexError data; the UI maps them to friendly messages. */
 export const ERROR_CODES = [
   "UNAUTHENTICATED", // no valid session token
   "NOT_REGISTERED", // signed in, but the profile row does not exist yet

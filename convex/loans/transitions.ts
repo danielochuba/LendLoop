@@ -8,10 +8,7 @@ import { assertNoApprovedOverlap, getLoan } from "./rules";
 
 export type LoanAction = "approve" | "decline" | "cancel" | "markReturned";
 
-/**
- * The loan state machine in one table: who may act, from which status,
- * and to which status. Every status change goes through `transition`.
- */
+/** The loan state machine: who may act, from which status, to which. */
 const TRANSITIONS: Record<
   LoanAction,
   { actor: "owner" | "borrower"; from: LoanStatus; to: LoanStatus }

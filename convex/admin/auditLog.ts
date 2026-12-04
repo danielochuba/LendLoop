@@ -4,7 +4,6 @@ import { vAuditAction } from "../lib/validators";
 import { AUDIT_LIMITS } from "../shared/audit";
 import { createLookup } from "./lookup";
 
-/** Most recent admin actions, newest first. */
 export const list = adminQuery({
   args: {},
   returns: v.array(

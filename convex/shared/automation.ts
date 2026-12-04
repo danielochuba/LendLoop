@@ -1,9 +1,6 @@
 import type { LoanStatus } from "./loans";
 
-/**
- * Contract between Convex and n8n. The n8n workflows and the README use
- * these exact paths, headers and limits.
- */
+/** Contract with n8n: the workflows use these exact paths, headers and limits. */
 export const HTTP_PATHS = {
   N8N: {
     OVERDUE_LOANS: "/n8n/overdue-loans",
@@ -13,10 +10,7 @@ export const HTTP_PATHS = {
   },
 } as const;
 
-/**
- * Both directions sign `${timestamp}.${rawBody}` with HMAC-SHA256.
- * Timestamp is Unix seconds; signature is "sha256=<hex>".
- */
+/** Both directions sign `${timestamp}.${rawBody}` with HMAC-SHA256. */
 export const SIGNATURE = {
   TIMESTAMP_HEADER: "X-LendLoop-Timestamp",
   SIGNATURE_HEADER: "X-LendLoop-Signature",
@@ -39,13 +33,7 @@ export const AUTOMATION_KIND_LABELS: Record<AutomationKind, string> = {
   workflow_error: "Workflow error",
 };
 
-/**
- * queued    → waiting to be delivered to n8n
- * delivered → n8n accepted it (2xx)
- * sent      → n8n confirmed the message went out (signed write-back)
- * failed    → delivery retries ran out, or n8n reported a failure
- * skipped   → automation not configured on this deployment
- */
+/** queued → delivered (n8n got it) → sent (n8n confirmed); or failed / skipped. */
 export const AUTOMATION_STATUSES = [
   "queued",
   "delivered",
@@ -71,7 +59,6 @@ export const DELIVERY = {
 } as const;
 
 export const AUTOMATION_LIMITS = {
-  /** Latest events shown in the admin health panel. */
   HEALTH_RECENT: 100,
 } as const;
 

@@ -10,10 +10,6 @@ import {
 import { AUTOMATION_LIMITS } from "../shared/automation";
 import { createLookup } from "./lookup";
 
-/**
- * Automation health for admins: is each direction configured, and what
- * happened to the latest events, including error text and n8n links.
- */
 export const health = adminQuery({
   args: {},
   returns: v.object({

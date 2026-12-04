@@ -22,7 +22,6 @@ export function clearEnv() {
   delete process.env.LENDLOOP_INBOUND_SECRET;
 }
 
-/** Convex → n8n delivery switched on, pointing at the stub below. */
 export function configureOutbound() {
   setEnv({
     N8N_NOTIFY_WEBHOOK_URL: WEBHOOK_URL,
@@ -56,7 +55,6 @@ type Fetcher = {
   fetch: (path: string, init?: RequestInit) => Promise<Response>;
 };
 
-/** POSTs a JSON body signed the way n8n signs it. */
 export async function signedPost(
   t: Fetcher,
   path: string,

@@ -2,10 +2,7 @@ import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
 import { FALLBACK_DISPLAY_NAME } from "../shared/domain";
 
-/**
- * Memoised document reads for building list views: each referenced user
- * or tool is fetched once per query, however many rows mention it.
- */
+/** Memoised reads: each user, tool or loan is fetched once per query. */
 export function createLookup(ctx: QueryCtx) {
   const users = new Map<Id<"users">, Promise<Doc<"users"> | null>>();
   const tools = new Map<Id<"tools">, Promise<Doc<"tools"> | null>>();

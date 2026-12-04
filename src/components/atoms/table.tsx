@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Minimal styled table primitives; horizontally scrollable on small screens. */
 export function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div className="w-full overflow-x-auto rounded-sm border bg-card">

@@ -5,7 +5,6 @@ import { fail } from "../lib/errors";
 import { vToolCategory, vToolCondition } from "../lib/validators";
 import { TOOL_LIMITS, type ToolCategory } from "../shared/tools";
 
-/** Argument shape shared by create and update. */
 export const toolFields = {
   name: v.string(),
   category: vToolCategory,
@@ -17,7 +16,6 @@ export type ToolInput = ObjectType<typeof toolFields>;
 /** Upper bound on any list we return (Convex guideline: bounded reads). */
 export const LIST_LIMIT = 200;
 
-/** Trims and checks business rules the type validators cannot express. */
 export function cleanToolInput(input: ToolInput): ToolInput {
   const name = input.name.trim();
   const description = input.description.trim();
