@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+
+/*
+ * Semantic tokens consumed by components (bg-primary, text-foreground, ...).
+ * Raw brand values live in styles/tokens.css only.
+ */
+:root {
+  --background: var(--ll-paper);
+  --foreground: var(--ll-navy);
+  --card: var(--ll-white);
+  --card-foreground: var(--ll-navy);
+  --popover: var(--ll-white);
+  --popover-foreground: var(--ll-navy);
+  --primary: var(--ll-indigo);
+  --primary-foreground: var(--ll-white);
+  --secondary: var(--ll-cream);
+  --secondary-foreground: var(--ll-navy);
+  --muted: var(--ll-mist);
+  --muted-foreground: var(--ll-muted-ink);
+  --accent: var(--ll-lavender);
+  --accent-foreground: var(--ll-navy);
+  --destructive: var(--ll-status-danger);
+  --border: var(--ll-line);
+  --input: var(--ll-line);
+  --ring: var(--ll-indigo);
+  --radius: var(--ll-radius);
+  --inverse: var(--ll-navy);
+  --inverse-foreground: var(--ll-paper);
+  --inverse-surface: var(--ll-slate);
+  --success: var(--ll-status-available);
+  --warning: var(--ll-status-pending);
+  --neutral: var(--ll-status-neutral);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-newsreader);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-neutral: var(--neutral);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-light tracking-tight;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
